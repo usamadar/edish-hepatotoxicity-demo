@@ -1,0 +1,4 @@
+subject_id,dose_start,dose_end,treatment
+SUBJ001,2025-05-01,2025-06-15,StudyDrugA
+SUBJ002,2025-05-01,2025-05-30,StudyDrugA
+SUBJ003,2025-05-01,2025-06-01,StudyDrugB

@@ -1,0 +1,15 @@
+# Default thresholds and windows for hepatotoxicity detection (Hy's Law, screening)
+hy_window_days: 28
+screening:
+  alt_xuln_gte: 5          # ALT ≥ 5×ULN
+  alp_xuln_gte: 2          # ALP ≥ 2×ULN (hepatic source assumed in PoC)
+  alt_xuln_and_tbil_xuln:  # ALT ≥ 3×ULN and TBIL > 2×ULN
+    alt_xuln_gte: 3
+    tbil_xuln_gt: 2
+hys_law:
+  enzyme_xuln_gte: 3       # ALT or AST ≥ 3×ULN
+  tbil_xuln_gt: 2          # TBIL > 2×ULN
+  alp_xuln_lt: 2           # ALP < 2×ULN at time of bilirubin elevation
+r_ratio:
+  hepatocellular_gte: 5
+  cholestatic_lte: 2

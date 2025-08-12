@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Safety Analyst — Hepatotoxicity</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Safety Analyst — Hepatotoxicity</h1>
+    <p>Upload labs and exposure CSVs to see the eDISH plot and Hy’s Law candidates.</p>
+  </header>
+
+  <section class="uploader">
+    <div class="field">
+      <label>Labs CSV</label>
+      <input id="labsFile" type="file" accept=".csv" />
+    </div>
+    <div class="field">
+      <label>Exposure CSV (optional)</label>
+      <input id="exposureFile" type="file" accept=".csv" />
+    </div>
+    <button id="analyzeBtn">Analyze</button>
+    <span id="status"></span>
+  </section>
+
+  <section class="badge">
+    <div id="hyBadge" class="badge-pill">Hy’s Law: 0</div>
+  </section>
+
+  <section class="plot">
+    <div id="plot" style="width:100%;height:520px;"></div>
+  </section>
+
+  <section class="table">
+    <h2>Hy’s Law Candidates</h2>
+    <table id="hyTable">
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Index Date</th>
+          <th>Max ALT×ULN</th>
+          <th>Max AST×ULN</th>
+          <th>Max TBIL×ULN</th>
+          <th>R-ratio</th>
+          <th>Pattern</th>
+          <th>On Tx?</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <small>Rules: ALT/AST ≥ 3× ULN &amp; TBIL &gt; 2× ULN with ALP &lt; 2× ULN, TBIL within 0–28 days of enzyme peak. R-ratio: hepatocellular (≥5), mixed (2–5), cholestatic (≤2).</small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
